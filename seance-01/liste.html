@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang='fr'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Catalogue</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+        integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="site-header">
+      <nav class="navbar navbar-theme" aria-label="Navigation principale">
+        <div class="container-fluid px-3">
+            <a href="index.html" class="navbar-brand">Prêt de matériel</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Afficher le menu">
+              <span></span><span></span><span></span>
+            </button>
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+              <li class="nav-item"><a class="nav-link active" href="liste.html" aria-current="page">Équipements</a></li>
+              <li class="nav-item"><a class="nav-link" href="formulaire.html">Nouveau prêt</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="container flex-grow-1 py-4">
+        <h1 class="visually-hidden">Équipements</h1>
+
+      <section class="mb-4" aria-label="Statistiques">
+            <div class="row row-cols-1 row-cols-sm-3 g-3">
+              <div class="col">
+                <article class="card h-100 shadow-sm">
+                  <div class="card-body">
+                    <h2 class="h6 fw-normal text-body-secondary mb-1">
+                      <i class="bi bi-box-seam" aria-hidden="true"></i> Total
+                    </h2>
+                    <p class="fs-3 fw-bold mb-0">12 <span class="fs-6 fw-semibold">équipements</span></p>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card h-100 shadow-sm">
+                  <div class="card-body">
+                    <h2 class="h6 fw-normal text-body-secondary mb-1">
+                      <span class="dot d-inline-block rounded-circle bg-success" aria-hidden="true"></span> Disponibles
+                    </h2>
+                    <p class="fs-3 fw-bold text-success mb-0">8</p>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card h-100 shadow-sm">
+                  <div class="card-body">
+                    <h2 class="h6 fw-normal text-body-secondary mb-1">
+                      <span class="dot d-inline-block rounded-circle bg-warning" aria-hidden="true"></span> En prêt
+                    </h2>
+                    <p class="fs-3 fw-bold text-orange mb-0">3</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+      </section>
+        
+      <div class="row g-4">
+
+            <aside class="col-md-4 col-lg-3" aria-label="Filtres">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <form action="liste.html" method="get" role="search">
+                    <label for="recherche" class="visually-hidden">Rechercher un équipement</label>
+                    <input type="search" id="recherche" name="q" class="form-control mb-3" placeholder="Rechercher...">
+
+                    <label for="categorie" class="visually-hidden">Catégorie</label>
+                    <select id="categorie" name="categorie" class="form-select">
+                      <option value="">Toutes catégories</option>
+                      <option value="audiovisuel">Audiovisuel</option>
+                      <option value="informatique">Informatique</option>
+                    </select>
+
+                    <hr>
+
+                    <fieldset>
+                      <legend class="visually-hidden">État</legend>
+                      <div class="d-flex flex-wrap flex-md-column align-items-md-start gap-2">
+                        <input type="radio" class="btn-check" name="etat" id="etat-tous" value="" checked>
+                        <label class="pill rounded-pill px-3 py-1 bg-primary-subtle text-primary-emphasis" for="etat-tous">Tous</label>
+
+                        <input type="radio" class="btn-check" name="etat" id="etat-dispo" value="disponible">
+                        <label class="pill rounded-pill px-3 py-1 bg-success-subtle text-success-emphasis" for="etat-dispo">Disponible</label>
+
+                        <input type="radio" class="btn-check" name="etat" id="etat-pret" value="prete">
+                        <label class="pill rounded-pill px-3 py-1 bg-warning-subtle text-warning-emphasis" for="etat-pret">Prêté</label>
+
+                        <input type="radio" class="btn-check" name="etat" id="etat-panne" value="panne">
+                        <label class="pill rounded-pill px-3 py-1 bg-danger-subtle text-danger-emphasis" for="etat-panne">En panne</label>
+                      </div>
+                    </fieldset>
+
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Filtrer</button>
+                  </form>
+                </div>
+              </div>
+            </aside>
+
+            <section class="col-md-8 col-lg-9" aria-labelledby="titre-liste">
+                      <h2 id="titre-liste" class="visually-hidden">Liste des équipements</h2>
+
+                      <div class="card shadow-sm overflow-hidden">
+                        <div class="table-responsive">
+                          <table class="table table-hover align-middle mb-0" aria-labelledby="titre-liste">
+                            <thead class="table-light small">
+                              <tr>
+                                <th scope="col" class="d-none d-sm-table-cell">Référence</th>
+                                <th scope="col">Désignation</th>
+                                <th scope="col" class="d-none d-lg-table-cell">Catégorie</th>
+                                <th scope="col">État</th>
+                                <th scope="col" class="text-end">Action</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td class="d-none d-sm-table-cell">VP-001</td>
+                                <th scope="row" class="fw-normal">Vidéoprojecteur Epson</th>
+                                <td class="d-none d-lg-table-cell">Audiovisuel</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success-emphasis">Disponible</span></td>
+                                <td>
+                                  <div class="d-flex flex-column flex-lg-row gap-1 align-items-end justify-content-end">
+                                    <a href="detail.html?ref=VP-001" class="btn btn-outline-primary btn-sm">Voir</a>
+                                    <a href="formulaire.html?ref=VP-001" class="btn btn-primary btn-sm">Emprunter</a>
+                                  </div>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class="d-none d-sm-table-cell">PC-014</td>
+                                <th scope="row" class="fw-normal">PC portable Dell</th>
+                                <td class="d-none d-lg-table-cell">Informatique</td>
+                                <td><span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">Prêté</span></td>
+                                <td>
+                                  <div class="d-flex flex-column flex-lg-row gap-1 align-items-end justify-content-end">
+                                    <a href="detail.html?ref=PC-014" class="btn btn-outline-primary btn-sm">Voir</a>
+                                  </div>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class="d-none d-sm-table-cell">AP-003</td>
+                                <th scope="row" class="fw-normal">Appareil photo Canon</th>
+                                <td class="d-none d-lg-table-cell">Audiovisuel</td>
+                                <td><span class="badge rounded-pill bg-danger-subtle text-danger-emphasis">En panne</span></td>
+                                <td>
+                                  <div class="d-flex flex-column flex-lg-row gap-1 align-items-end justify-content-end">
+                                    <a href="detail.html?ref=AP-003" class="btn btn-outline-primary btn-sm">Voir</a>
+                                  </div>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class="d-none d-sm-table-cell">EC-005</td>
+                                <th scope="row" class="fw-normal">Écran 24 pouces Asus</th>
+                                <td class="d-none d-lg-table-cell">Informatique</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success-emphasis">Disponible</span></td>
+                                <td>
+                                  <div class="d-flex flex-column flex-lg-row gap-1 align-items-end justify-content-end">
+                                    <a href="detail.html?ref=EC-005" class="btn btn-outline-primary btn-sm">Voir</a>
+                                    <a href="formulaire.html?ref=EC-005" class="btn btn-primary btn-sm">Emprunter</a>
+                                  </div>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                  </div>
+                </div>
+
+                <nav aria-label="Pages de la liste" class="mt-3">
+                  <ul class="pagination pagination-sm justify-content-center justify-content-md-end mb-0">
+                    <li class="page-item disabled"><span class="page-link">Précédent</span></li>
+                    <li class="page-item active"><span class="page-link" aria-current="page">1</span></li>
+                    <li class="page-item"><a class="page-link" href="liste.html?page=2">2</a></li>
+                    <li class="page-item"><a class="page-link" href="liste.html?page=3">3</a></li>
+                    <li class="page-item"><a class="page-link" href="liste.html?page=2">Suivant</a></li>
+                  </ul>
+                </nav>
+            </section>
+
+      </div>
+  </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 ITUniversity</p>
+    </footer>
+
+
+  <script 
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous">
+  </script>
+</body>
+</html>
