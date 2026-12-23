@@ -6,9 +6,9 @@
 | **Nom et prénom** |ANDRIAMANJARY Ulrich Samsoudine  |
 | **Date** | 12/23/2026 |
 | **Durée réelle** | 2h 15 min |
-| **Dépôt public** |  |
+| **Dépôt public** | https://github.com/Andriamanjary/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 12/23/2026 |
 
 ---
 
@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-| 08h50| 1 | Partie 3 : Bootstrap | Intégration du CDN Bootstrap 5.3 dans les pages, mise en place de la navbar responsive, du tableau (table-striped), des pastilles (badge) et alignement des dates (row + col-md-6). | Le menu mobile ne se dépliait pas au clic et les classes .dot / .text-orange n'existaient pas par défaut. |Ajout du script bootstrap.bundle.min.js avant </body> et définition des deux règles dans style.css avec justification.|
+| 00h22min| 1 | Partie 3 : Bootstrap | Intégration du CDN Bootstrap 5.3 dans les pages, mise en place de la navbar responsive, du tableau (table-striped), des pastilles (badge) et alignement des dates (row + col-md-6). | Le menu mobile ne se dépliait pas au clic et les classes .dot / .text-orange n'existaient pas par défaut. |Ajout du script bootstrap.bundle.min.js avant </body> et définition des deux règles dans style.css avec justification.|
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -145,10 +145,10 @@ Cout : Alourdir la page avec du code CSS/JS dont on n'utilise qu'une petite part
 
 ## 7\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** :la cascade CSS. À spécificité égale, la règle écrite en dernier gagne, et une media query n'ajoute aucune priorité. C'est pour ça que style.css est chargé après Bootstrap.  
 - **Une notion encore floue** :  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Part du travail assistée par l'IA** (estimation en %) :  20% pour le connaisance surtout
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
